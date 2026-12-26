@@ -1,0 +1,23 @@
+Source: ty
+Section: python
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends: debhelper-compat (= 13), wget, ca-certificates
+Standards-Version: 4.6.2
+Homepage: https://github.com/astral-sh/ty
+Rules-Requires-Root: no
+
+Package: ty
+Architecture: amd64 arm64 armel armhf ppc64el s390x riscv64 i386
+Depends: ${misc:Depends}, ${ty:Depends}
+Description: extremely fast Python type checker and language server
+ ty is an extremely fast type checker for Python, written in Rust by Astral,
+ the makers of Ruff and uv. "ty check" type-checks a project or the given
+ paths, reading its configuration from the [tool.ty] table in pyproject.toml
+ or from ty.toml, and "ty server" runs it as a language server, giving editors
+ diagnostics, completions, go to definition, find references, hover and inlay
+ hints.
+ .
+ This package ships upstream's own release binary, with a man page and bash,
+ zsh and fish completions. It replaces the ty package from the Debian archive
+ (same package name, command and file layout). Updates come through apt.

@@ -1,0 +1,231 @@
+.TH TY 1 "2026-07-23" "ty" "User Commands"
+.SH NAME
+ty \- an extremely fast Python type checker, written in Rust
+.SH SYNOPSIS
+.B ty
+.I command
+.RI [ options ]
+.RI [ paths .\|.\|.]
+.br
+.B ty
+.RB [ \-h | \-\-help ]
+.RB [ \-V | \-\-version ]
+.SH DESCRIPTION
+.B ty
+is a fast type checker for Python, developed as part of the Ruff project by
+Astral. It performs type checking and inference over Python source code.
+.PP
+ty operates through subcommands; the primary one is
+.BR "ty check" ,
+which type-checks a project or the given paths. Configuration is read from a
+.B [tool.ty]
+table in
+.IR pyproject.toml ,
+or from a
+.I ty.toml
+file, discovered by walking up from the project directory.
+.SH COMMANDS
+.TP
+.B check
+Check a project for type errors (the primary command). Accepts the options
+described under
+.BR "CHECK OPTIONS" .
+.TP
+.B server
+Start the language server (implementing the Language Server Protocol).
+.TP
+.BI "explain rule " RULE
+Explain a rule, or all rules if
+.I RULE
+is omitted. Accepts
+.BI \-\-output\-format " FORMAT"
+(one of
+.BR text " or " json ).
+.TP
+.B version
+Display ty's version. Accepts
+.BI \-\-output\-format " FORMAT"
+(one of
+.BR text " or " json ).
+.TP
+.B help
+Print a help message for
+.B ty
+or for a specific
+.IR command .
+.SH CHECK OPTIONS
+Selected options for
+.BR "ty check" .
+See
+.B ty check --help
+for the complete list.
+.TP
+.I PATH .\|.\|.
+Files or directories to check (default: the project root).
+.TP
+.B \-\-fix
+Apply fixes to resolve errors.
+.TP
+.B \-\-add\-ignore
+Add
+.B "ty: ignore"
+comments to suppress all rule diagnostics (conflicts with
+.BR \-\-fix ).
+.TP
+.BI \-\-project " PROJECT"
+Run the command within the given project directory.
+.TP
+.BI \-\-python " PATH"
+Path to the project's Python environment or interpreter (a virtual environment
+directory, an interpreter, or a
+.I sys.prefix
+directory). Alias:
+.BR \-\-venv .
+.TP
+.BI \-\-python\-version " VERSION"
+Python version to assume when resolving types (for example
+.BR 3.8 ", " 3.13 ).
+Alias:
+.BR \-\-target\-version .
+.TP
+.BI \-\-python\-platform " PLATFORM"
+Target platform to assume when resolving types (or
+.B all
+to make no assumption). Alias:
+.BR \-\-platform .
+.TP
+.BI \-\-typeshed " PATH"
+Custom directory to use for standard-library typeshed stubs. Alias:
+.BR \-\-custom\-typeshed\-dir .
+.TP
+.BI \-\-extra\-search\-path " PATH"
+Additional path to use as a module-resolution source (may be given more than
+once).
+.TP
+.BI \-\-error " RULE"
+Treat the given rule as severity
+.BR error .
+May be repeated; use
+.B all
+for all rules.
+.TP
+.BI \-\-warn " RULE"
+Treat the given rule as severity
+.BR warn .
+May be repeated; use
+.B all
+for all rules.
+.TP
+.BI \-\-ignore " RULE"
+Disable the given rule. May be repeated; use
+.B all
+for all rules.
+.TP
+.BR \-c ", " \-\-config " " \fICONFIG_OPTION\fR
+A TOML
+.I KEY = VALUE
+pair overriding a specific configuration option. May be repeated; overrides
+always take precedence over configuration files.
+.TP
+.BI \-\-config\-file " PATH"
+Path to a
+.I ty.toml
+file to use for configuration.
+.TP
+.BI \-\-output\-format " FORMAT"
+Format for diagnostic messages, one of
+.BR full ", " concise ", " github ", or " gitlab .
+.TP
+.B \-\-error\-on\-warning
+Exit with status 1 if there are any warning-level diagnostics.
+.TP
+.B \-\-exit\-zero
+Always exit with status 0, even when there are error-level diagnostics.
+.TP
+.BR \-W ", " \-\-watch
+Watch files for changes and re-check.
+.TP
+.B \-\-no\-respect\-ignore\-files
+Do not respect file exclusions from
+.I .gitignore
+and other standard ignore files.
+.TP
+.B \-\-force\-exclude
+Enforce exclusions even for paths passed to ty directly on the command line.
+.TP
+.BI \-\-exclude " GLOB"
+Gitignore-style glob pattern for files to exclude from type checking (may be
+given more than once).
+.SH GLOBAL OPTIONS
+.TP
+.BR \-v ", " \-\-verbose
+Use verbose output (repeat as
+.BR \-vv "/" \-vvv
+for more).
+.TP
+.BR \-q ", " \-\-quiet
+Use quiet output (repeat as
+.B \-qq
+for silent).
+.TP
+.BI \-\-color " WHEN"
+Control when colored output is used, one of
+.BR auto ", " always ", or " never .
+.TP
+.B \-\-no\-progress
+Hide all progress output (spinners, progress bars).
+.TP
+.BR \-h ", " \-\-help
+Print help.
+.TP
+.BR \-V ", " \-\-version
+Print version.
+.SH EXIT STATUS
+.TP
+.B 0
+No problems were found (or none configured to fail the run).
+.TP
+.B 1
+Type errors or other diagnostics were detected.
+.TP
+.B 2
+ty terminated abnormally due to invalid configuration or arguments.
+.TP
+.B 101
+ty encountered an internal error (panic); please report it (see
+.BR BUGS ).
+.SH ENVIRONMENT
+.TP
+.B TY_OUTPUT_FORMAT
+Default value for
+.BR \-\-output\-format .
+.TP
+.B TY_CONFIG_FILE
+Default value for
+.BR \-\-config\-file .
+.SH FILES
+.TP
+.I pyproject.toml
+Project configuration under the
+.B [tool.ty]
+table, discovered by walking up from the project directory.
+.TP
+.I ty.toml
+Standalone ty configuration (top-level keys), used when present.
+.SH SEE ALSO
+.BR ruff (1),
+.BR python3 (1)
+.PP
+Full documentation is available at
+.UR https://docs.astral.sh/ty/
+.UE
+and via
+.BR "ty help " \fIcommand\fR.
+.SH BUGS
+Development happens in the Ruff repository; report bugs at
+.UR https://github.com/astral-sh/ty/issues
+.UE .
+.SH AUTHOR
+ty is developed by Astral and contributors. This manual page was written for
+the Debian project (ruff source package, debian/ty.1) and is reused unchanged
+apart from dropping a note about the 0.0.x releases.

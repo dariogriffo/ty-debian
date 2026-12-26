@@ -1,0 +1,17 @@
+ty (FULL_VERSION) stable; urgency=low
+
+  ## 1.5.0 (2026-12-17)
+
+  - The language server stays responsive when a directory is deleted while
+    diagnostics run, and completions, go to definition, find references,
+    hover and semantic highlighting are faster.
+  - New opt-in non-exhaustive-match rule for match statements that can leave
+    values unhandled (ty check --error non-exhaustive-match).
+  - Values yielded by unannotated generators are inferred when
+    analysis.return-type-inference = "always" is enabled.
+  - Faster checking of wildcard imports, overloaded and generic calls, large
+    literal collections and classes with many bases; lower memory use.
+  - Updated bundled typeshed stubs.
+
+  Older entries have been trimmed. The complete upstream changelog lives at
+  https://github.com/astral-sh/ty/blob/main/CHANGELOG.md

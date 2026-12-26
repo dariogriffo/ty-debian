@@ -1,0 +1,20 @@
+# .deb Packages
+*.deb
+
+# Source packages
+*.dsc
+*.orig.tar.gz
+*.debian.tar.xz
+
+# Downloaded / extracted upstream release artifacts
+ty-*-unknown-linux-*/
+ty-*-unknown-linux-*.tar.gz
+ty-*-unknown-linux-*.tar.gz.sha256
+/completions/
+/usr/
+/DEBIAN/
+/t/
+.ty_release_name
+
+.idea/*
+.DS_Store
